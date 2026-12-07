@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS 5.0 | Download</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Consolas&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #02070d;
+            --primary: #00d9ff; /* Неоновый синий JARVIS */
+            --secondary: #a855f7; /* Фиолетовый PLUS */
+            --success: #00e77b; /* Зеленый */
+            --text-main: #f5eaff;
+            --text-muted: #6fa3b3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Consolas', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.15) 0%, transparent 60%),
+                linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+        }
+
+        /* --- АНИМИРОВАННЫЙ РЕАКТОР --- */
+        .reactor-container {
+            margin-top: 60px;
+            position: relative;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .reactor-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
+
+        .ring-1 {
+            width: 100%; height: 100%;
+            border-top-color: var(--primary);
+            border-bottom-color: var(--primary);
+            animation: spin 4s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2) inset;
+        }
+
+        .ring-2 {
+            width: 75%; height: 75%;
+            border-left-color: var(--secondary);
+            border-right-color: var(--secondary);
+            animation: spin-reverse 3s linear infinite;
+        }
+
+        .reactor-core {
+            width: 40%; height: 40%;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 40px var(--primary), 0 0 80px var(--primary);
+            animation: pulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
+        @keyframes pulse { 
+            0% { transform: scale(0.9); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 60px var(--primary), 0 0 100px var(--primary); }
+        }
+
+        /* --- ЗАГОЛОВОК --- */
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 5px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.6);
+            text-align: center;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        /* --- КНОПКА СКАЧИВАНИЯ --- */
+        .download-btn {
+            background: transparent;
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 20px 60px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .download-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.8);
+            transform: translateY(-3px);
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: all 0.5s;
+        }
+
+        .download-btn:hover::before {
+            left: 100%;
+        }
+
+        /* --- БЛОК ХАРАКТЕРИСТИК --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin: 60px 20px;
+        }
+
+        .feature-card {
+            background: rgba(5, 12, 20, 0.8);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.1);
+        }
+
+        .feature-card h3 {
+            color: var(--success);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- БЛОК PLUS --- */
+        .plus-box {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid var(--secondary);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 60px;
+            text-align: center;
+            max-width: 800px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+        }
+
+        .plus-box h2 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .plus-box p {
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .plus-btn {
+            background: var(--secondary);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .plus-btn:hover {
+            box-shadow: 0 0 20px var(--secondary);
+            transform: scale(1.05);
+        }
+
+        /* --- ФУТЕР --- */
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(0, 217, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .download-btn { padding: 15px 30px; font-size: 1.2rem; }
+            .reactor-container { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- РЕАКТОР -->
+    <div class="reactor-container">
+        <div class="reactor-ring ring-1"></div>
+        <div class="reactor-ring ring-2"></div>
+        <div class="reactor-core"></div>
+    </div>
+
+    <h1>JARVIS 5.0</h1>
+    <p class="subtitle">Твой персональный ИИ-ассистент. Голосовое управление, нейросети (Gemini, DeepSeek) и стиль Cyber HUD прямо в твоем телефоне.</p>
+
+    <!-- КНОПКА СКАЧИВАНИЯ -->
+    <!-- ⚠️ ВАЖНО: Замени 'jarvis.apk' на реальное имя твоего файла APK или прямую ссылку -->
+    <a href="app-release.apk" download class="download-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        СКАЧАТЬ APK
+    </a>
+    
+    <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 15px;">Версия 5.0 • Android 8.0+ • ~5 МБ</p>
+
+    <!-- ХАРАКТЕРИСТИКИ -->
+    <div class="features">
+        <div class="feature-card">
+            <h3>🧠 Нейросети</h3>
+            <p>Каскадное подключение моделей Gemini и DeepSeek для умных ответов.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🎙 LIVE-режим</h3>
+            <p>Живой диалог с ассистентом без нажатия кнопок.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🔦 Управление</h3>
+            <p>Включай фонарик, открывай настройки и звони голосом.</p>
+        </div>
+    </div>
+
+    <!-- БЛОК PLUS -->
+    <div class="plus-box">
+        <h2>★ JARVIS PLUS</h2>
+        <p>Хочешь открыть генерацию картинок, видео и эксклюзивный фиолетовый интерфейс? Оформи подписку за 30 сомони (3$) в нашем Telegram-боте.</p>
+        <a href="https://t.me/jarvis5_plus_bot" target="_blank" class="plus-btn">Перейти в бот</a>
+    </div>
+
+    <footer>
+        © 2026 Muhammad Zoirov. Built with ❤️ and Code.
+    </footer>
+
+</body>
+</html>
